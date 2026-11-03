@@ -22,6 +22,8 @@ lib-$(CONFIG_LIBFDT) += \
 	hisi/fdt.o \
 	hisi/patches.o
 
+lib-$(CONFIG_HUAWEI_KIRIN970) += hisi/dtb-bundle.o hisi/kirin970.o
+
 ifneq ($(CONFIG_RAMDISK_NO_COPY),y)
 lib-$(CONFIG_LIBFDT) += fixfdt/patches/ramdisk.o
 endif
