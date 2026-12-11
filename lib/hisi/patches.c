@@ -28,8 +28,13 @@ int hisi_logo_fdt_patch(const void *live, void *fdt)
 
 int hisi_lcd_panel_fdt_patch(const void *live, void *fdt)
 {
-	return copy_property(live, fdt, "/huawei,lcd_panel", "lcd_panel_type",
-		HISI_FDT_STRING, 0);
+	static const struct hisi_fdt_property properties[] = {
+		{ "/huawei,lcd_panel", "lcd_panel_type", HISI_FDT_STRING, 0 },
+		{ "/huawei,lcd_panel", "lcd-bias-ic-name", HISI_FDT_STRING, 0 },
+		{ "/huawei,lcd_panel", "lcd-bl-ic-name", HISI_FDT_STRING, 0 },
+	};
+
+	return hisi_fdt_copy_properties(live, fdt, properties, ARRAY_SIZE(properties));
 }
 
 int hisi_framebuffer_fdt_patch(const void *live, void *fdt)
