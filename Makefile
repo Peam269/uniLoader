@@ -201,7 +201,7 @@ KBUILD_CFLAGS   := -std=gnu11 -Wall -Wundef -Wstrict-prototypes \
 		   -fno-stack-protector \
 		   -Werror-implicit-function-declaration \
 		   -fno-delete-null-pointer-checks \
-		   -Wno-main -nostdinc \
+		   -Wno-main -nostdinc -ffreestanding \
 		   -I$(srctree)/lib/unic
 
 # Try to get the version from Git has
