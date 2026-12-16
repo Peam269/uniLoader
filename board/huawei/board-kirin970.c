@@ -18,6 +18,8 @@ static const fdt_patch kirin970_fdt_patches[] = {
 	hisi_bootargs_fdt_patch,
 #ifdef CONFIG_RAMDISK_NO_COPY
 	hisi_initrd_fdt_patch,
+#else
+	hisi_emui9_initrd_fdt_patch,
 #endif
 	hisi_kaslr_fdt_patch,
 	hisi_psci_fdt_patch,

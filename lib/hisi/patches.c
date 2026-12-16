@@ -92,3 +92,41 @@ int hisi_bootargs_fdt_patch(const void *live, void *fdt)
 {
 	return copy_property(live, fdt, "/chosen", "bootargs", HISI_FDT_STRING, 0);
 }
+
+static int read_chosen_address(const void *fdt, const char *name, uint64_t *addr)
+{
+	const void *value;
+	int node, len;
+
+	node = fdt_path_offset(fdt, "/chosen");
+	if (node < 0)
+		return node;
+	value = fdt_getprop(fdt, node, name, &len);
+	if (!value)
+		return len;
+	if (len == sizeof(fdt32_t))
+		*addr = fdt32_to_cpu(*(const fdt32_t *)value);
+	else if (len == sizeof(fdt64_t))
+		*addr = fdt64_to_cpu(*(const fdt64_t *)value);
+	else
+		return -FDT_ERR_BADVALUE;
+
+	return 0;
+}
+
+int hisi_emui9_initrd_fdt_patch(const void *live, void *fdt)
+{
+	uint64_t start, end;
+
+	/*
+	 * The EMUI9 bootloader only loads a ramdisk for recovery, keep that
+	 * one. For a normal boot it passes an empty one, so the embedded
+	 * ramdisk is used.
+	 */
+	if (!read_chosen_address(live, "linux,initrd-start", &start) &&
+	    !read_chosen_address(live, "linux,initrd-end", &end) &&
+	    end > start)
+		return hisi_initrd_fdt_patch(live, fdt);
+
+	return 0;
+}
